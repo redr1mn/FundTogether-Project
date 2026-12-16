@@ -6,12 +6,13 @@ milestone, sau khi các Judge chọn ngẫu nhiên cho đủ ba phiếu PASS cho
 - Luật của hệ thống: [`docs/SPEC.md`](docs/SPEC.md) — tài liệu chuẩn duy nhất.
 - Vì sao hệ thống có hình dạng này: [`docs/DECISIONS.md`](docs/DECISIONS.md).
 - Kế hoạch nghiên cứu: [`docs/RESEARCH.md`](docs/RESEARCH.md).
+- Bắt đầu ở đâu, đi đâu cho nhiệm vụ: [`AGENTS.md`](AGENTS.md) · vòng làm việc: [`CONTEXT.md`](CONTEXT.md).
 
 ## Trạng thái
 
 | Giai đoạn | Nội dung | Trạng thái |
 | --- | --- | --- |
-| G0 | SPEC (hiện là v1.5) và nhật ký quyết định | Xong |
+| G0 | SPEC (phiên bản hiện tại ở dòng đầu docs/SPEC.md) và nhật ký quyết định | Xong |
 | G1 | Hai hợp đồng lõi, test theo từng luật, invariant test | Xong |
 | G2 | Giao diện web đọc thẳng từ chain, một lệnh khởi động | Xong (chưa bấm thử từng nút trong trình duyệt) |
 | G3 | Mô hình giải tích, mô phỏng, đo gas | Xong: [`research/FINDINGS.md`](research/FINDINGS.md) |
@@ -64,13 +65,19 @@ Thanh màu tối cho phép tua thời gian của chain để vượt qua các h�
 
 ## Cấu trúc
 
+Vai trò ICM (docs, contracts, research, research_notes, reports có `CONTEXT.md`; app và dev dùng `contracts/CONTEXT.md`):
+
 ```text
-docs/        SPEC.md · DECISIONS.md · RESEARCH.md
+docs/        SPEC.md (văn bản luật) · DECISIONS.md (nhật ký) · RESEARCH.md (kế hoạch)
 contracts/   src/CampaignEscrow.sol · src/JudgeCourt.sol · src/MockUSDC.sol
              test/Protocol.t.sol (một test cho mỗi luật) · test/Invariant.t.sol
              script/Deploy.s.sol
 app/         React + viem; đọc trạng thái và event thẳng từ chain
              scripts/seed.mjs (kịch bản đầu-cuối, cũng là dữ liệu mẫu)
-research/    model.py (công thức đóng) · sim.py (mô phỏng) · run.py · FINDINGS.md
-dev/         start.mjs (một lệnh khởi động) · test.mjs
+research/    Factory: model.py · sim.py · run.py · các mô hình so khớp SPEC
+             Product: results/ (sinh ra) · FINDINGS.md (suy luận) · pilot/
+reports/     Điều rời khỏi: báo cáo NCKH · báo cáo chủ đề tòa Judge · DEMO.md (kịch bản) · PDF tổng quan
+research_notes/ Giá kệ bằng chứng, có _index.md (sinh ra bởi _tools/index.py)
+dev/         start.mjs (một lệnh khởi động) · test.mjs · deploy.mjs
+_tools/      links.py (kiểm tra link) · index.py (sinh index)
 ```
