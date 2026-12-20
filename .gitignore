@@ -8,3 +8,4 @@ dist/
 contracts/deployments/*.json
 app/src/generated/
 __pycache__/
+.impeccable/
