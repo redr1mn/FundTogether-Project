@@ -7,6 +7,7 @@ Note (deliberate ICM invariant exception): `app/` and `dev/` do not have separat
 ## Inputs
 - Reference (every run): `../docs/SPEC.md` (rules and section 3 parameters)
 - Reference (every run): `../docs/DECISIONS.md` (read only the latest row for scope and rationale)
+- Reference (every run): `../DESIGN.md` (visual design system, tokens, and logo usage for `../app/`)
 - Working (this run): `src/CampaignEscrow.sol`, `src/JudgeCourt.sol`, `script/Deploy.s.sol`, `script/DeployPublic.s.sol`
 - Working (this run): `../app/src/`, `../app/scripts/seed.mjs`
 
