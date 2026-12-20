@@ -1,1 +1,1 @@
-# Đặt các tệp ket-qua-*.json vào đây
+# Place ket-qua-*.json files here
