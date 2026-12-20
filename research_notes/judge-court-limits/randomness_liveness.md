@@ -1,3 +1,12 @@
+---
+type: research-note
+title: "Randomness không thiên lệch và liveness trên EVM không có prevrandao"
+description: "drand/evmnet, EIP-2935, header proof và đo RPC Arc testnet/mainnet cho chọn hội đồng 3 người (29/11/2026)"
+status: active
+updated: 2026-11-29
+tags: [randomness, liveness, drand, arc, eip-2935]
+---
+
 # Randomness không thiên lệch và liveness cho việc chọn hội đồng 3 người trên EVM không có prevrandao (trạng thái 29/11/2026)
 
 > Ghi chú phương pháp: ngoài tài liệu công khai, nhiều dữ kiện về Arc dưới đây được **tự kiểm chứng trực tiếp qua JSON-RPC công khai ngày 2026-11-29** (`https://rpc.testnet.arc.io`, chain ID 5042002 và `https://rpc.mainnet.arc.io`, chain ID 5042). Các mục đó ghi rõ "tự đo". Host cũ `rpc.testnet.arc.network` không còn phân giải DNS từ máy nghiên cứu; tài liệu chính thức hiện nằm ở `docs.arc.io`.

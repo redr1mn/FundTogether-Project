@@ -285,7 +285,7 @@ Bằng chứng là công khai. Hệ thống không hỗ trợ bằng chứng ri�
 
 ## 7. Giới hạn đã biết
 
-Cơ sở của mục này: báo cáo `reports/Khắc phục giới hạn tòa Judge.md` (29/11/2026) và mô hình
+Cơ sở của mục này: báo cáo `reports/judge-court-limits.md` (29/11/2026) và mô hình
 `research/appeal_model.py`.
 
 Hai cách gọi vốn (mô hình `research/funding_model.py`): gọi vốn theo từng milestone giảm vốn

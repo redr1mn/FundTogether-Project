@@ -1,3 +1,12 @@
+---
+type: research-note
+title: "Bằng chứng thực nghiệm các hệ tranh chấp và gây quỹ theo mốc"
+description: "Thành tích đo được (Kleros v1/v2, UMA, Polymarket, RetroPGF) và ước lượng tham số p, q từ dữ liệu subgraph (đến 29/11/2026)"
+status: active
+updated: 2026-11-29
+tags: [empirical, subgraph, kleros, uma, parameters]
+---
+
 # Bằng chứng thực nghiệm: thành tích đo được của các hệ giải quyết tranh chấp phi tập trung và của gây quỹ/giải ngân theo mốc (trạng thái đến 29/11/2026)
 
 Quy ước đọc: **[đã mở trang]** = tôi đã tải và đọc trang nguồn trong phiên này; **[snippet]** = chỉ thấy qua đoạn trích/tóm tắt của công cụ tìm kiếm, chưa mở được toàn văn (nêu rõ khi trang trả 403/404); **[subgraph, tự tính]** = số tôi tự tính ngày 2026-11-29 (block timestamp ≈ 08:40 UTC) từ dữ liệu thô tải về qua subgraph công khai: toàn bộ disputes, rounds, votes/draws, jurors, courts của Kleros v1 Ethereum, Kleros v1 Gnosis và Kleros v2 Arbitrum. Subgraph v1 là của Klerosboard (bên thứ ba lập chỉ mục), tôi không đối chiếu lại với log thô của chain; bộ đếm tổng của subgraph khớp với số tôi đếm lại (ví dụ 123 vụ kháng cáo, 695 địa chỉ đang stake trên mainnet). "Hệ thống đang xét" = escrow gây quỹ theo mốc, tòa 3 Judge commit–reveal, kháng cáo một lần có bond. Ký hiệu: p = xác suất một Judge đúng; q = xác suất một Judge đã được xếp ghế không reveal.

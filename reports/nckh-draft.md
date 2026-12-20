@@ -102,7 +102,7 @@ khoản này chia cho người đã góp.
 Tham số của mô hình: `p` là xác suất một Judge trung thực chấm đúng, `q` là xác suất Judge
 vắng mặt, `a` là phần vé do một kẻ tấn công luôn bỏ phiếu PASS nắm giữ. Khoảng giá trị được
 lấy từ số đo công bố của các hệ thống tòa phi tập trung đang chạy: `p` từ 0,67 đến 0,89, `q`
-từ 5,8% đến 31% (xem `reports/Khắc phục giới hạn tòa Judge.md`).
+từ 5,8% đến 31% (xem `reports/judge-court-limits.md`).
 
 ## 5. Kết quả
 
@@ -241,4 +241,4 @@ npm run dev, rồi npm run seed          sản phẩm và kịch bản mẫu
 ## Tài liệu tham khảo
 
 **[CẦN BỔ SUNG]** theo định dạng của trường. Danh sách nguồn kèm đường dẫn nằm cuối
-`reports/Khắc phục giới hạn tòa Judge.md` và trong `research_notes/`.
+`reports/judge-court-limits.md` và trong `research_notes/`.

@@ -1,3 +1,12 @@
+---
+type: research-note
+title: "Kinh tế học an ninh và thiết kế kháng cáo"
+description: "Đặt cọc, phạt phiếu lệch, phí kháng cáo, leo thang 2n+1, gây quỹ kháng cáo và fork ở các tòa phi tập trung / optimistic oracle (trạng thái đến 11/2026)"
+status: active
+updated: 2026-11
+tags: [economics, appeals, slashing, kleros, optimistic-oracle]
+---
+
 # Kinh tế học an ninh và thiết kế kháng cáo của tòa phi tập trung / optimistic oracle (trạng thái đến 11/2026)
 
 Quy ước: nội dung viết bằng tiếng Việt, thuật ngữ và trích dẫn nguyên văn giữ tiếng Anh. "[cũ]" = thông tin trước 2025. "(snippet)" = chỉ đọc được qua đoạn trích của công cụ tìm kiếm, chưa mở được trang gốc. Ký hiệu dùng chung: M = ngân sách milestone; (a)–(e) = năm giới hạn nêu trong đề bài. Mọi phép tính ở mục Inferences là của người nghiên cứu, không phải của nguồn.

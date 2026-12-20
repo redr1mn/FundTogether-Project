@@ -1,3 +1,12 @@
+---
+type: research-note
+title: "Nỗ lực trung thực, chống hối lộ / sao chép và sai số tương quan"
+description: "Cơ chế khuyến khích nỗ lực, chống sao chép lý do, hối lộ sau reveal và tương quan sai số ở tòa Judge 3 người khi không có ground truth on-chain (11/2026)"
+status: active
+updated: 2026-11-29
+tags: [incentives, bribery, correlation, commit-reveal, reasoning]
+---
+
 # Nỗ lực trung thực, chống hối lộ / sao chép và sai số tương quan ở tòa Judge 3 người khi không có ground truth on-chain (trạng thái tháng 11/2026)
 
 > Ghi chú phương pháp: ngày tra cứu 2026-11-29. Mọi mục trong "Cited Findings" đều có nguồn; chỗ nào chỉ lấy được từ snippet tìm kiếm hoặc nguồn thứ cấp đều ghi rõ "(snippet)" / "(thứ cấp)". Các con số tự tính nằm trong "Inferences" và ghi "tự tính". Thuật ngữ kỹ thuật giữ nguyên tiếng Anh.

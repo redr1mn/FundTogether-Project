@@ -1,3 +1,12 @@
+---
+type: research-note
+title: "Chống Sybil khi chọn bồi thẩm / hội đồng không cần cấp phép"
+description: "Tính bất biến khi chia ví (split-invariance), stake weight vs 1-wallet-1-ticket, danh tính World ID và giới hạn chống cá voi (11/2026)"
+status: active
+updated: 2026-11
+tags: [sybil, sortition, stake-weight, world-id, split-invariance]
+---
+
 # Chống Sybil khi chọn bồi thẩm/hội đồng không cần cấp phép cho giải quyết tranh chấp on-chain (trạng thái tháng 11/2026)
 
 Quy ước đọc: **[đã mở trang]** = tôi đã tải và đọc trang nguồn trong phiên này; **[snippet]** = chỉ thấy qua đoạn trích của công cụ tìm kiếm, chưa mở toàn văn; **[RPC]** = tôi đọc trực tiếp từ RPC công khai của Arc mainnet ngày 2026-11-29; **[tự tính]** = số tôi tự tính từ công thức đã có nguồn. Câu trích nguyên văn giữ tiếng Anh. "Hệ thống đang xét" = escrow gây quỹ theo mốc, tòa 3 Judge, 1 ví = 1 vé, stake mỗi ghế = max(sàn, 5% ngân sách mốc), stake hoàn lại đủ trừ khi không reveal.
