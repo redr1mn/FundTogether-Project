@@ -12,7 +12,7 @@ milestone, sau khi các Judge chọn ngẫu nhiên cho đủ ba phiếu PASS cho
 
 | Giai đoạn | Nội dung | Trạng thái |
 | --- | --- | --- |
-| G0 | SPEC (phiên bản hiện tại ở dòng đầu docs/SPEC.md) và nhật ký quyết định | Xong |
+| G0 | SPEC (phiên bản hiện tại ở dòng đầu `docs/SPEC.md`) và nhật ký quyết định | Xong |
 | G1 | Hai hợp đồng lõi, test theo từng luật, invariant test | Xong |
 | G2 | Giao diện web đọc thẳng từ chain, một lệnh khởi động | Xong (chưa bấm thử từng nút trong trình duyệt) |
 | G3 | Mô hình giải tích, mô phỏng, đo gas | Xong: [`research/FINDINGS.md`](research/FINDINGS.md) |
@@ -45,7 +45,7 @@ Cần Node 20+ và Foundry. Trên Windows, Foundry chạy trong WSL (mặc đị
 ```bash
 git submodule update --init
 npm run dev      # Anvil + triển khai hợp đồng + giao diện tại http://localhost:5173
-npm run seed     # (terminal khác) nạp ba campaign mẫu ở ba trạng thái
+npm run seed     # (terminal khác) nạp 4 campaign mẫu ở nhiều trạng thái
 npm test         # forge test
 ```
 
@@ -60,24 +60,25 @@ npm run app                                 # mở giao diện; người dùng k
 npm run deploy -- arc-testnet --use         # máy khác: trỏ giao diện vào bản đã triển khai
 ```
 
-Ở chế độ local, giao diện dùng 10 tài khoản thử nghiệm công khai của Anvil: chọn vai ở góc trên bên phải.
+Ở chế độ local, giao diện dùng 20 tài khoản thử nghiệm công khai của Anvil (`Ví 0`, `Creator`, `Backer A–C`, `Judge 1–15`): chọn vai ở góc trên bên phải.
 Thanh màu tối cho phép tua thời gian của chain để vượt qua các hạn chót.
 
 ## Cấu trúc
 
-Vai trò ICM (docs, contracts, research, research_notes, reports có `CONTEXT.md`; app và dev dùng `contracts/CONTEXT.md`):
+Vai trò ICM (`docs`, `contracts`, `research`, `research_notes`, `reports` có `CONTEXT.md`; `app` và `dev` dùng chung `contracts/CONTEXT.md`):
 
 ```text
-docs/        SPEC.md (văn bản luật) · DECISIONS.md (nhật ký) · RESEARCH.md (kế hoạch)
-contracts/   src/CampaignEscrow.sol · src/JudgeCourt.sol · src/MockUSDC.sol
-             test/Protocol.t.sol (một test cho mỗi luật) · test/Invariant.t.sol
-             script/Deploy.s.sol
-app/         React + viem; đọc trạng thái và event thẳng từ chain
-             scripts/seed.mjs (kịch bản đầu-cuối, cũng là dữ liệu mẫu)
-research/    Factory: model.py · sim.py · run.py · các mô hình so khớp SPEC
-             Product: results/ (sinh ra) · FINDINGS.md (suy luận) · pilot/
-reports/     Điều rời khỏi: báo cáo NCKH · báo cáo chủ đề tòa Judge · DEMO.md (kịch bản) · PDF tổng quan
-research_notes/ Giá kệ bằng chứng, có _index.md (sinh ra bởi _tools/index.py)
-dev/         start.mjs (một lệnh khởi động) · test.mjs · deploy.mjs
-_tools/      links.py (kiểm tra link) · index.py (sinh index)
+docs/            SPEC.md (văn bản luật) · DECISIONS.md (nhật ký) · RESEARCH.md (kế hoạch)
+contracts/       src/CampaignEscrow.sol · src/JudgeCourt.sol · src/MockUSDC.sol
+                 test/Protocol.t.sol (một test cho mỗi luật) · test/Invariant.t.sol
+                 test/Base.t.sol · test/Deposit.t.sol · test/FiveSeats.t.sol
+                 script/Deploy.s.sol · script/DeployPublic.s.sol
+app/             React + viem; đọc trạng thái và event thẳng từ chain
+                 scripts/seed.mjs (kịch bản đầu-cuối, nạp 4 campaign mẫu)
+research/        Factory: model.py · sim.py · run.py · các mô hình so khớp SPEC
+                 Product: results/ (sinh ra) · FINDINGS.md (suy luận) · pilot/
+reports/         Điều rời khỏi: nckh-draft.md · judge-court-limits.md · DEMO.md · PDF tổng quan
+research_notes/  Giá kệ bằng chứng; mỗi thư mục chủ đề có _index.md do _tools/index.py sinh ra
+dev/             start.mjs (một lệnh khởi động) · test.mjs · deploy.mjs
+_tools/          links.py (kiểm tra link) · index.py (sinh index)
 ```
