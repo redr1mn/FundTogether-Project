@@ -1,6 +1,8 @@
 # Kịch bản demo (khoảng 7 phút)
 
-Dùng cho buổi thuyết trình. Chạy hoàn toàn trên máy cá nhân, không cần mạng, không cần ví.
+Dùng cho buổi thuyết trình. Chạy hoàn toàn trên máy cá nhân, không cần ví. Giao diện nạp font Inter
+từ Google Fonts lúc mở trang: không có mạng thì trang vẫn chạy đủ chức năng nhưng hiển thị bằng font
+hệ thống, kể cả chữ trong logo.
 
 ## Chuẩn bị (trước khi vào phòng)
 

@@ -62,6 +62,8 @@ npm run deploy -- arc-testnet --use         # máy khác: trỏ giao diện vào
 
 Ở chế độ local, giao diện dùng 20 tài khoản thử nghiệm công khai của Anvil (`Ví 0`, `Creator`, `Backer A–C`, `Judge 1–15`): chọn vai ở góc trên bên phải.
 Thanh màu tối cho phép tua thời gian của chain để vượt qua các hạn chót.
+Giao diện nạp font Inter từ Google Fonts lúc mở trang; không có mạng thì vẫn chạy đủ chức năng nhưng
+hiển thị bằng font hệ thống, kể cả chữ trong logo.
 
 ## Cấu trúc
 
