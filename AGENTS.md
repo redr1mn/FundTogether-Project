@@ -24,6 +24,7 @@ Milestone-based funding with decentralized verification: funds stay in escrow an
 | Why a rule has its shape | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
 | Figures to cite | [`research/CONTEXT.md`](research/CONTEXT.md), then [`research_notes/CONTEXT.md`](research_notes/CONTEXT.md) |
 | Read/write reports, demo | [`reports/CONTEXT.md`](reports/CONTEXT.md) (demo script: [`reports/DEMO.md`](reports/DEMO.md)) |
+| Change the UI (screens, components, chain reads) | [`app/CONTEXT.md`](app/CONTEXT.md) |
 | UI design system and tokens | [`DESIGN.md`](DESIGN.md) (logo: `app/public/fundtogether-logo.svg`) |
 | Run the system | [`README.md`](README.md) (Node 20+, Foundry via WSL on Windows) |
 

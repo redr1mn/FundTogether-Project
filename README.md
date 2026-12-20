@@ -67,7 +67,7 @@ hiển thị bằng font hệ thống, kể cả chữ trong logo.
 
 ## Cấu trúc
 
-Vai trò ICM (`docs`, `contracts`, `research`, `research_notes`, `reports` có `CONTEXT.md`; `app` và `dev` dùng chung `contracts/CONTEXT.md`):
+Vai trò ICM (`docs`, `contracts`, `app`, `research`, `research_notes`, `reports` có `CONTEXT.md`; `dev` dùng chung `contracts/CONTEXT.md`):
 
 ```text
 docs/            SPEC.md (văn bản luật) · DECISIONS.md (nhật ký) · RESEARCH.md (kế hoạch)
@@ -76,6 +76,9 @@ contracts/       src/CampaignEscrow.sol · src/JudgeCourt.sol · src/MockUSDC.so
                  test/Base.t.sol · test/Deposit.t.sol · test/FiveSeats.t.sol
                  script/Deploy.s.sol · script/DeployPublic.s.sol
 app/             React + viem; đọc trạng thái và event thẳng từ chain
+                 src/pages/ (một file mỗi màn hình) · src/components/ (phần dùng chung)
+                 src/lib/ (data.ts đọc chain · chain.ts · status.ts · context.ts …)
+                 src/styles/ (tokens.css theo DESIGN.md · base · components · pages)
                  scripts/seed.mjs (kịch bản đầu-cuối, nạp 4 campaign mẫu)
 research/        Factory: model.py · sim.py · run.py · các mô hình so khớp SPEC
                  Product: results/ (sinh ra) · FINDINGS.md (suy luận) · pilot/

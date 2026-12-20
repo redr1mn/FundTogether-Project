@@ -7,8 +7,8 @@ One loop: research evidence → one decision row → new SPEC version → contra
 | 01_research | Model, simulate, measure | [`research/CONTEXT.md`](research/CONTEXT.md) · evidence in [`research_notes/CONTEXT.md`](research_notes/CONTEXT.md) | figures reproduce by command |
 | 02_decide | Append one decision row | [`docs/DECISIONS.md`](docs/DECISIONS.md) | project owner reads the row |
 | 03_spec | Bump SPEC version | [`docs/CONTEXT.md`](docs/CONTEXT.md) · new rule plus known limits | reader traces every figure to a source |
-| 04_implement | Contracts + UI + seed | [`contracts/CONTEXT.md`](contracts/CONTEXT.md) · `app/` · `dev/` | one test per SPEC rule in `contracts/test/Protocol.t.sol`, invariants in `Invariant.t.sol` |
-| 05_check | Verify the loop | [`check.md`](check.md) · `npm test` · `python research/run.py` · `python -I _tools/links.py --skip lib` | `check.md` starts with `pass` |
+| 04_implement | Contracts + UI + seed | [`contracts/CONTEXT.md`](contracts/CONTEXT.md) · [`app/CONTEXT.md`](app/CONTEXT.md) · `dev/` | one test per SPEC rule in `contracts/test/Protocol.t.sol`, invariants in `Invariant.t.sol`; UI passes `npm --prefix app run typecheck` |
+| 05_check | Verify the loop | [`check.md`](check.md) · `npm test` · `npm --prefix app run typecheck` · `python research/run.py` · `python -I _tools/links.py --skip lib` | `check.md` starts with `pass` |
 
 Note on folder naming (deliberate ICM invariant exception): top-level folders use domain names (`research/`, `docs/`, `contracts/`, `app/`, `dev/`, `reports/`, `research_notes/`) rather than `NN_` prefixes so code imports, scripts, and tooling paths stay stable.
 
