@@ -1,23 +1,25 @@
-# docs - luật và nhật ký
+# docs - rules and decision log
 
-Hai kệ: `SPEC.md` là văn bản luật (mọi thay đổi là một phiên bản mới, không sửa chỗ cũ),
-`DECISIONS.md` là kho ghi sổ (chỉ thêm dòng, không sửa dòng đã ghi).
+One job: maintain the canonical system specification, append-only decision log, and research plan.
 
-## SPEC.md
-- **Đọc:** số con số nào được dẫn vào luật phải có nguồn: mô hình ở `research/`, bằng chứng
-  ở `research_notes/`. Mục 7 (giới hạn đã biết) là nơi ghi lại điều gì chưa sửa được và vì sao.
-- **Viết:** bump phiên bản ở đầu (v1.7 → v1.8). Luật được đánh số; số luật không bao giờ tái
-  dùng cho ý khác. Mỗi con số mới kèm tên mô hình hay file nguồn.
-- **Kiểm tra:** người đọc SPEC nhận ra mọi con số có nguồn, mọi tham số ở mục 3 khớp với
-  `contracts/script/Deploy.s.sol`, và một dòng mới đã có trong `DECISIONS.md`.
+## Inputs
+- Working (this run): `../research/FINDINGS.md` and relevant shelf notes in `../research_notes/` (via `_index.md`)
+- Reference (every run): `SPEC.md`
+- Reference (every run): `DECISIONS.md`
+- Reference (every run): `RESEARCH.md`
+- Reference (every run): `../contracts/script/Deploy.s.sol` (to cross-check section 3 parameters)
 
-## DECISIONS.md
-- **Đọc:** dòng mới trả lời "vì sao hình dạng này" (cột Lý do), dẫn tên mô hình/báo cáo.
-- **Viết:** chỉ thêm dòng, đánh số tiếp; một dòng cho mỗi quyết định. Điều gì chưa có ở đây
-  thì nằm ngoài phạm vi.
-- **Kiểm tra:** mỗi lần bump SPEC có đúng một dòng bắt đầu bằng `SPEC v1.x:`; số dòng tăng liên tục, không nhảy;
-  không dòng nào bị sửa lùi.
+Do NOT load: `app/`, `contracts/src/`, or full notes under `research_notes/` (read `_index.md` first).
 
-## RESEARCH.md
-- Kế hoạch nghiên cứu (câu hỏi, cơ chế so sánh, bốn bậc bằng chứng). Ổn định; chỉ sửa khi
-  câu hỏi đổi.
+## Process
+1. **Update `SPEC.md`:** bump the version in the title (e.g., `v1.7` → `v1.8`). Assign new sequential rule numbers; never reuse a rule number for a different meaning. Cite the source model or note for every new figure, and record unresolved trade-offs in section 7 (known limits).
+2. **Append to `DECISIONS.md`:** add one row only, numbered sequentially; never edit prior rows. Answer why the rule has its shape in the reason column, citing the model or report. Anything absent here is out of scope.
+3. **Keep `RESEARCH.md` stable:** edit only when the core research question changes.
+
+## Outputs
+- `SPEC.md` (versioned rulebook)
+- `DECISIONS.md` (append-only decision log)
+- `RESEARCH.md` (research plan)
+
+## Check
+A human reviewer confirms: every number in `SPEC.md` cites a source, every parameter in section 3 matches `contracts/script/Deploy.s.sol`, every SPEC bump has exactly one matching row starting with `SPEC v1.x:` in `DECISIONS.md`, row numbers increase without gaps, and no historical row was rewritten.

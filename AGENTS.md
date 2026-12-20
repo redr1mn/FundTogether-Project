@@ -1,34 +1,32 @@
 # FundTogether
 
-Tài trợ có nghiệm thu: tiền nằm trong escrow, chỉ chi theo từng milestone sau khi tòa Judge
-bốc ngẫu nhiên đủ 3 phiếu PASS. Điều rời khỏi workspace: hợp đồng đúng SPEC, giao diện đọc
-trực tiếp chain, báo cáo và số liệu nghiên cứu tái lập được.
+Milestone-based funding with decentralized verification: funds stay in escrow and are released per milestone only after a randomly selected Judge court records three PASS votes with no overturning appeal. Deliverables leaving this workspace: SPEC-compliant contracts, a chain-direct UI, reports, and reproducible research data.
 
-## Ở đâu có gì
+## Where things live
 
-| Thư mục | Giữ gì |
+| Folder | What it holds |
 | --- | --- |
-| `docs/` | `SPEC.md` (tài liệu chuẩn duy nhất; phiên bản ở dòng đầu) · `DECISIONS.md` (nhật ký quyết định) · `RESEARCH.md` (kế hoạch nghiên cứu) |
-| `contracts/` | `CampaignEscrow.sol`, `JudgeCourt.sol`; test: một test cho mỗi luật SPEC + invariant |
-| `app/` | Giao diện React + viem đọc thẳng chain; `scripts/seed.mjs` là kịch bản mẫu |
-| `research/` | Factory: công thức, mô phỏng, kiểm thử. Product: `results/`, `FINDINGS.md`, `pilot/` |
-| `reports/` | Điều rời khỏi: báo cáo NCKH, báo cáo chủ đề tòa Judge, `DEMO.md` (kịch bản trình bày), PDF tổng quan |
-| `research_notes/` | Giá kệ bằng chứng: nguồn dữ liệu và suy luận nằm sau các con số ở SPEC mục 7 |
-| `dev/` | `start.mjs` (khởi động một lệnh) · `deploy.mjs` (Arc testnet) · `test.mjs` |
-| `_tools/` | `links.py` (kiểm tra link) · `index.py` (sinh index) |
+| `docs/` | `SPEC.md` (single source of truth; version on line 1) · `DECISIONS.md` (decision log) · `RESEARCH.md` (research plan) |
+| `contracts/` | `CampaignEscrow.sol`, `JudgeCourt.sol`, `MockUSDC.sol`; tests: one test per SPEC rule plus invariants; deploy scripts |
+| `app/` | React + viem UI reading directly from chain; `scripts/seed.mjs` is the end-to-end sample scenario |
+| `research/` | Factory: closed-form models, simulations, tests. Product: `results/`, `FINDINGS.md`, `pilot/` |
+| `reports/` | Deliverables: NCKH draft report, Judge court limitations report, `DEMO.md` (7-minute demo script), overview PDF |
+| `research_notes/` | Evidence shelves: sources and reasoning behind the figures cited in SPEC section 7 |
+| `dev/` | `start.mjs` (one-command local launch) · `deploy.mjs` (Arc testnet) · `test.mjs` |
+| `_tools/` | `links.py` (link and contract input checker) · `index.py` (catalog generator) |
 
-## Đi đâu
+## Where to go
 
-| Muốn làm | Vào |
+| Task | Go to |
 | --- | --- |
-| Nhiệm vụ hiện tại, trạng thái pipeline | [`CONTEXT.md`](CONTEXT.md) ở gốc |
-| Luật của hệ thống | `docs/SPEC.md` (hợp đồng lệch SPEC là lỗi) |
-| Vì sao một luật có hình dạng đó | `docs/DECISIONS.md` |
-| Số liệu để dẫn | `research/CONTEXT.md` rồi xuống `research_notes/` |
-| Viết/đọc báo cáo, trình bày | `reports/` (kịch bản trình bày: `reports/DEMO.md`) |
-| Chạy hệ thống | [`README.md`](README.md) (Node 20+, Foundry qua WSL) |
+| Current task, loop state | Root [`CONTEXT.md`](CONTEXT.md) |
+| System rules | [`docs/SPEC.md`](docs/SPEC.md) (contract drift from SPEC is a bug) |
+| Why a rule has its shape | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
+| Figures to cite | [`research/CONTEXT.md`](research/CONTEXT.md), then [`research_notes/CONTEXT.md`](research_notes/CONTEXT.md) |
+| Read/write reports, demo | [`reports/CONTEXT.md`](reports/CONTEXT.md) (demo script: [`reports/DEMO.md`](reports/DEMO.md)) |
+| Run the system | [`README.md`](README.md) (Node 20+, Foundry via WSL on Windows) |
 
-## Một luật
+## The one rule
 
-Mọi thay đổi luật = một phiên bản SPEC mới + một dòng trong `DECISIONS.md`.
-Không có trạng thái "chờ duyệt": gì chưa có ở `DECISIONS.md` thì nằm ngoài phạm vi.
+Every rule change requires a new SPEC version plus one new row in `docs/DECISIONS.md`.
+There is no "pending review" state: anything not recorded in `docs/DECISIONS.md` is out of scope.

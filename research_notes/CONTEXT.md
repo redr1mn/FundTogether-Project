@@ -1,18 +1,22 @@
-# research_notes - giá kệ bằng chứng
+# research_notes - evidence shelves
 
-Mỗi ghi chú là một chủ đề (một giới hạn, một câu hỏi dữ liệu), viết tay, dẫn nguồn:
-trường đại học, blog, arXiv, subgraph. Quy ước nguồn của chủ đề
-`Khắc phục giới hạn tòa Judge` nằm ở đầu
-[`reports/Khắc phục giới hạn tòa Judge.md`](../reports/Khắc phục giới hạn tòa Judge.md)
-(link trần = đã đọc toàn văn; "(snippet)" = chỉ thấy đoạn trích; "Tự đo RPC";
-"Subgraph, tự tính"; "Suy luận"; "Tính toán của dự án").
+One job: store handwritten, source-cited topic notes backing the figures referenced in `docs/SPEC.md` section 7 and `research/FINDINGS.md`.
 
-Khi thêm ghi chú: đặt vào kệ của chủ đề, tiêu đề đầu file là tên chủ đề, dẫn nguồn ở
-đáy. `SPEC.md` mục 7 và `research/FINDINGS.md` là nơi các con số từ đây được dẫn vào.
+## Inputs
+- Reference (every run): `../reports/CONTEXT.md`
+- Reference (every run): [Judge court limitations report](../reports/judge-court-limits.md) (defines source labeling conventions: bare link = read in full, `"(snippet)"`, `"Tự đo RPC"`, `"Subgraph, tự tính"`, `"Suy luận"`, `"Tính toán của dự án"`)
 
-## Catalog
+Do NOT load: entire topic shelves at once (individual notes are 54–99 KB). Read the shelf's `_index.md` first and open only the note you need.
 
-Mỗi kệ chủ đề có `_index.md` do `_tools/index.py` sinh ra, ví dụ
-[`Khắc phục giới hạn tòa Judge/_index.md`](Khắc%20phục%20giới%20hạn%20tòa%20Judge/_index.md).
-Sau khi thêm ghi chú, chạy `python -I _tools/index.py "research_notes/Khắc phục giới hạn tòa Judge"`.
-Không sửa tay `_index.md`.
+## Process
+1. Place each new note inside its topic shelf (e.g., `judge-court-limits/`), with the topic title as the top `# ` heading and citations at the bottom.
+2. After adding or renaming any note, regenerate the shelf catalog from the workspace root:
+   `python -I _tools/index.py research_notes/judge-court-limits`
+3. Never hand-edit `_index.md`.
+
+## Outputs
+- Handwritten evidence notes under each topic shelf
+- Generated `_index.md` inside each topic shelf (e.g., [Judge court shelf index](judge-court-limits/_index.md))
+
+## Check
+`python -I _tools/index.py research_notes/judge-court-limits` runs cleanly without manual edits to `_index.md`, and `python -I _tools/links.py --skip lib` exits 0.

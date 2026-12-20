@@ -1,26 +1,32 @@
-# research - máy nghiên cứu và kết quả
+# research - models, simulations, and findings
 
-Máy (ổn định, chạy lại như cũ): `model.py` (công thức đóng) · `sim.py` (mô phỏng) ·
-`run.py` (sinh `results/`) · `appeal_model.py`, `funding_model.py`, `sensitivity.py`,
-`attack_cost.py`, `design_space.py` (các mô hình so khớp SPEC) · `test_*.py` (unittest).
-Kết quả (sinh ra, không sửa tay): `results/` (CSV + `TABLES.md`) · `pilot/results/`.
-Suy luận (viết tay): `FINDINGS.md`.
+One job: run the reproducible analytical models, simulations, and pilot analysis, and record conclusions in `FINDINGS.md`.
 
-## Chạy
-Từ gốc repo:
-1. `python research/run.py` — sinh lại `results/`; số phải khớp `FINDINGS.md`.
-2. `python -m unittest discover -s research -p "test_*.py"` — máy không được phép tự mâu thuẫn
-   (mô phỏng phải tái hiện công thức đóng).
-3. `python research/sensitivity.py`, `python research/attack_cost.py`, `python research/design_space.py`
-   — các kết luận "đứng vững trên mọi điểm lưới" mà SPEC mục 7 dẫn.
-4. Thử nghiệm trong nhóm: `python research/pilot/analyze.py` (cần `ket-qua-*.json` trong
-   `pilot/results/`).
+Factory vs. product:
+- Factory (stable, rerun as-is): `model.py`, `sim.py`, `run.py`, `appeal_model.py`, `funding_model.py`, `sensitivity.py`, `attack_cost.py`, `design_space.py`, `test_*.py`, `pilot/analyze.py`, `pilot/test_analyze.py`.
+- Product (generated, never hand-edited): `results/` (CSV + `TABLES.md`), `pilot/results/`.
+- Product (handwritten synthesis): `FINDINGS.md`.
 
-## Viết
-Suy luận mới vào `FINDINGS.md`, kèm tên mô hình và giá trị tham số; bằng chứng nguồn vào
-`research_notes/` (catalog từng kệ: [`Khắc phục giới hạn tòa Judge/_index.md`](../research_notes/Khắc%20phục%20giới%20hạn%20tòa%20Judge/_index.md)).
-Con số nào chưa đo thì ghi rõ là giả định.
+## Inputs
+- Reference (every run): `../docs/RESEARCH.md`
+- Reference (every run): `../docs/SPEC.md`
+- Reference (every run): [Judge court shelf index](../research_notes/judge-court-limits/_index.md)
+- Working (this run): `model.py`, `sim.py`, `run.py`, `FINDINGS.md`
 
-## Kiểm tra
-Người đọc `FINDINGS.md` trả lời được: con số này đến từ mô hình nào, tham số gì, và chạy lại
-được bằng lệnh nào. `check.md` không có: kiểm tra ở đây là chạy lệnh.
+Do NOT load: `contracts/src/`, `app/`, or full notes in `research_notes/` unless checking a specific citation.
+
+## Process
+Run from the workspace root:
+1. Run `python research/run.py` to regenerate `results/`; verify figures match `FINDINGS.md`.
+2. Run `python -m unittest discover -s research -p "test_*.py"` to confirm simulations match closed forms and models stay self-consistent.
+3. Run `python research/sensitivity.py`, `python research/attack_cost.py`, and `python research/design_space.py` for the grid-robustness claims cited in SPEC section 7.
+4. For the in-group pilot (once `ket-qua-*.json` files are placed in `pilot/results/`), run `python research/pilot/analyze.py`.
+5. Record new conclusions in `FINDINGS.md` with the model name and parameter values; mark any unmeasured input explicitly as an assumption. Add source evidence under `../research_notes/`.
+
+## Outputs
+- `results/` (generated CSVs and `TABLES.md`)
+- `pilot/results/` (raw pilot JSON files)
+- `FINDINGS.md` (handwritten synthesis)
+
+## Check
+All verification commands above exit 0, and a reader of `FINDINGS.md` can identify the exact model, parameter values, and command that reproduce every figure. No `check.md` is written here because verification is direct command execution.

@@ -1,25 +1,28 @@
-# contracts - hợp đồng, giao diện, kịch bản mẫu (bước 04)
+# contracts - contracts, UI, and seed
 
-Ghi chú: `app/` và `dev/` không có `CONTEXT.md` riêng, dùng chung hợp đồng này (bất biến
-"mỗi thư mục làm việc một contract" được nới có chủ ý vì ba thư mục cùng thay đổi trong một bước).
+One job: implement and test the current SPEC rules in Solidity contracts, the React + viem UI, and the end-to-end seed script.
 
-## Đọc (tham chiếu, dùng mọi lần)
-- [`docs/SPEC.md`](../docs/SPEC.md) — văn bản luật và tham số ở mục 3.
-- Dòng mới nhất trong [`docs/DECISIONS.md`](../docs/DECISIONS.md) — phạm vi và lý do thay đổi.
+Note (deliberate ICM invariant exception): `app/` and `dev/` do not have separate `CONTEXT.md` files; they share this contract because all three directories change together for a single rule update.
 
-## Viết
-- Hợp đồng: `src/CampaignEscrow.sol`, `src/JudgeCourt.sol` (`src/MockUSDC.sol` chỉ để test/local).
-- Test: `test/Protocol.t.sol` (một test cho mỗi luật SPEC), `test/Invariant.t.sol`, cùng
-  `test/Base.t.sol`, `test/Deposit.t.sol`, `test/FiveSeats.t.sol`.
-- Triển khai: tham số ở `script/Deploy.s.sol` và `script/DeployPublic.s.sol` phải khớp SPEC mục 3.
-- Cùng thay đổi đó cập nhật `../app/src/` (React + viem, đọc thẳng chain) và
-  `../app/scripts/seed.mjs` (kịch bản đầu-cuối) cho luật mới.
+## Inputs
+- Reference (every run): `../docs/SPEC.md` (rules and section 3 parameters)
+- Reference (every run): `../docs/DECISIONS.md` (read only the latest row for scope and rationale)
+- Working (this run): `src/CampaignEscrow.sol`, `src/JudgeCourt.sol`, `script/Deploy.s.sol`, `script/DeployPublic.s.sol`
+- Working (this run): `../app/src/`, `../app/scripts/seed.mjs`
 
-## Chạy
-- `npm test` — chạy `forge test` qua WSL (`../dev/test.mjs`).
-- `npm run dev` + `npm run seed` — chạy chain local, triển khai và nạp kịch bản mẫu;
-  chi tiết ở [`README.md`](../README.md).
+Do NOT load: `research/`, `research_notes/`, `reports/`, or `lib/`.
 
-## Kiểm tra
-`npm test` xanh; luật mới trong SPEC có test tên rõ ràng trong `test/Protocol.t.sol`;
-`npm run seed` chạy hết không lỗi.
+## Process
+1. Update `src/CampaignEscrow.sol` and `src/JudgeCourt.sol` to match the new SPEC version (`src/MockUSDC.sol` is test/local only).
+2. Keep deployment parameters in `script/Deploy.s.sol` and `script/DeployPublic.s.sol` aligned with SPEC section 3.
+3. Add or update rule tests in `test/Protocol.t.sol` (one test per SPEC rule), `test/Invariant.t.sol`, and supporting suites (`test/Base.t.sol`, `test/Deposit.t.sol`, `test/FiveSeats.t.sol`).
+4. Update `../app/src/` (direct on-chain reads via viem) and `../app/scripts/seed.mjs` in the same change.
+5. Run from repo root: `npm test` (runs `forge test` via WSL through `../dev/test.mjs`), then `npm run dev` and `npm run seed` to verify the local chain end to end.
+
+## Outputs
+- `src/` contracts and `script/` deployment scripts
+- `test/` Forge test suites
+- `../app/src/` UI and `../app/scripts/seed.mjs`
+
+## Check
+`npm test` exits 0 with all suites passing; every new SPEC rule has a clearly named test in `test/Protocol.t.sol`; `npm run seed` runs to completion with zero errors.
