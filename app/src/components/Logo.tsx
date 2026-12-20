@@ -3,9 +3,9 @@
 // loaded as an image cannot see the page's fonts, so it would fall back to a system font.
 // The file's <text> carries textLength: set in Inter the wordmark is longer than the room the
 // viewBox allots it, and its last letter would clip.
-const [logo] = Object.values(
-  import.meta.glob('/public/fundtogether-logo.svg', { eager: true, query: '?raw', import: 'default' }),
-) as string[]
+// Loaded through the `virtual:fundtogether-logo` plugin in vite.config.ts to avoid Vite's
+// warning about importing directly from /public/.
+import logo from 'virtual:fundtogether-logo'
 
 export function Logo() {
   if (!logo) return <span className="brand-word">FundTogether</span>
