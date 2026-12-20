@@ -1,0 +1,1782 @@
+/* Shared parts: topbar, pills, buttons, chips, cards, forms, bars, evidence, courts, toast. */
+
+/* ---- topbar -------------------------------------------------------------------------- */
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-xl);
+  height: 62px;
+  /* The bar lies on the drafting paper inside the column; only this rule says where it ends. */
+  border-bottom: 1px solid var(--rule-overview);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.brand svg {
+  height: 32px;
+  width: auto;
+}
+
+/* Wordmark shown only if the lockup file were ever missing. */
+.brand-word {
+  color: var(--ink-logo);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+/* An inline row on desktop. At ≤ 760px the list carries the popover attribute: the browser
+   hides a closed popover, and the rules at the bottom of this file style the open one. */
+.nav-links:not([popover]) {
+  display: flex;
+  align-items: center;
+  gap: var(--s-lg);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding-inline: 2px;
+  color: var(--ink-body);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 120ms ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 2px;
+  bottom: 8px;
+  height: 1px;
+  background: var(--ink-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.nav-link:hover,
+.nav-link[aria-current='page'] {
+  color: var(--ink-primary);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* ---- wallet pill and role switcher ---------------------------------------------------- */
+
+.wallet-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  max-width: 100%;
+  padding: 0 14px;
+  border: 1px solid var(--rule-overview);
+  border-radius: var(--r-wallet);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 0.8125rem;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.wallet-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--seg-paid);
+}
+
+.pill-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.pill-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 18px 0 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.pill-select select:focus-visible {
+  outline-offset: 3px;
+}
+
+.pill-chevron {
+  position: absolute;
+  right: 2px;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.pill-sep {
+  flex: none;
+  width: 1px;
+  height: 14px;
+  background: var(--rule-overview);
+}
+
+.pill-balance {
+  color: var(--ink-body);
+  font-weight: 500;
+}
+
+/* ---- "việc cần làm" ------------------------------------------------------------------- */
+
+.todo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 var(--s-md);
+  border: 1px solid var(--rule-overview);
+  border-radius: var(--r-wallet);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color 120ms ease, background-color 120ms ease;
+  anchor-name: --todo-btn;
+}
+
+.todo-btn:hover {
+  border-color: var(--rule-hover);
+}
+
+/* The count closes the label in brackets, in the rose of what needs attention; gray at zero. */
+.todo-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chip-rose-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.todo-count::before {
+  content: '(';
+}
+
+.todo-count::after {
+  content: ')';
+}
+
+.todo-count[data-empty='true'] {
+  color: var(--ink-body);
+}
+
+.todo-list {
+  position: fixed;
+  inset: auto;
+  top: 56px;
+  top: anchor(--todo-btn bottom);
+  right: max(var(--s-lg), calc((100% - 1160px) / 2 + var(--s-lg)));
+  width: min(92vw, 24rem);
+  max-height: calc(100dvh - 80px);
+  margin: var(--s-sm) 0 0;
+  padding: var(--s-sm);
+  border: 1px solid var(--rule-overview);
+  border-radius: var(--r-card);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  overflow: auto;
+}
+
+.todo-list:is(:popover-open, .\:popover-open) {
+  display: grid;
+  gap: 2px;
+}
+
+.todo-head {
+  padding: var(--s-sm) var(--s-md) var(--s-xs);
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px var(--s-md);
+  min-height: 44px;
+  padding: var(--s-sm) var(--s-md);
+  border-radius: var(--r-wallet);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+  transition: background-color 120ms ease;
+}
+
+.todo-item:hover {
+  background: var(--bg-subtle);
+}
+
+/* Placed by column as well as row: a row-locked item would otherwise claim column 1 first. */
+.todo-item .icon {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--ink-muted);
+}
+
+.todo-where {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.todo-empty {
+  padding: var(--s-md);
+  color: var(--ink-body);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+/* ---- chain bar: local time warp, or the public chain notice --------------------------- */
+
+.chainbar {
+  background: var(--bg-link-bar);
+  color: var(--ink-on-dark-soft);
+}
+
+.chainbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm) var(--s-lg);
+  padding-block: var(--s-sm);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+.chainbar-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  margin-right: var(--s-sm);
+  padding: 0 7px;
+  border-radius: var(--r-tag);
+  background: var(--rule-dark);
+  color: var(--ink-on-dark-soft);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chainbar-time {
+  color: var(--ink-on-dark-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chainbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chainbar-actions-label {
+  margin-right: 2px;
+  color: var(--ink-on-dark-muted);
+  font-size: 0.75rem;
+}
+
+.chainbar .btn {
+  min-height: 30px;
+  padding: 0 10px;
+  border-color: var(--rule-dark);
+  border-radius: var(--r-wallet);
+  background: transparent;
+  color: var(--ink-on-dark);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chainbar .btn:hover:not(:disabled) {
+  border-color: var(--ink-on-dark-muted);
+  background: var(--bg-primary-hover);
+}
+
+.chainbar .btn:disabled {
+  opacity: 0.45;
+}
+
+.chainbar.public {
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--rule-overview);
+  color: var(--ink-muted);
+}
+
+.chainbar.public .chainbar-time {
+  color: var(--ink-muted);
+}
+
+/* ---- buttons: plain black or white, never tinted -------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-sm);
+  min-height: 44px;
+  padding: 10px var(--s-xl);
+  border: 1px solid transparent;
+  border-radius: var(--r-btn);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 500;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}
+
+.btn-primary {
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--bg-primary-hover);
+}
+
+.btn-secondary {
+  border-color: var(--rule-input);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--rule-hover-strong);
+  background: #fafafa;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+.btn-quiet {
+  min-height: 34px;
+  padding: 0 var(--s-md);
+  border-color: var(--rule-overview);
+  border-radius: var(--r-wallet);
+  font-size: 0.75rem;
+}
+
+.btn-quiet:hover:not(:disabled) {
+  border-color: var(--rule-hover);
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-sm) var(--s-md);
+}
+
+.icon {
+  flex: none;
+}
+
+/* ---- chips, badges, avatars ----------------------------------------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: var(--r-chip);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 500;
+}
+
+.chip-neutral {
+  background: var(--chip-neutral-bg);
+  color: var(--ink-body);
+}
+
+.chip-cream {
+  background: var(--chip-cream-bg);
+  color: var(--ink-primary);
+}
+
+.chip-mint {
+  background: var(--chip-mint-bg);
+  color: var(--chip-mint-ink);
+}
+
+.chip-rose {
+  background: var(--chip-rose-bg);
+  color: var(--chip-rose-ink);
+}
+
+/* The inverted chip for text on a carbon card. */
+.chip-invert {
+  background: var(--tag-bg);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.chip-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-sm);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 10px;
+  border-radius: var(--r-badge);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pass-badge {
+  background: var(--pass-bg);
+  color: var(--pass-ink);
+}
+
+.fail-badge {
+  background: var(--chip-rose-bg);
+  color: var(--chip-rose-ink);
+}
+
+.void-badge {
+  background: var(--chip-neutral-bg);
+  color: var(--ink-primary);
+}
+
+.vote-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--r-badge);
+  background: var(--tag-bg);
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.vote-num[data-vote='PASS'] {
+  background: var(--chip-mint-bg);
+  color: var(--chip-mint-ink);
+}
+
+.vote-num[data-vote='FAIL'] {
+  background: var(--chip-rose-bg);
+  color: var(--chip-rose-ink);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-link-bar-hover);
+  color: var(--ink-on-dark);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.avatar-light {
+  width: 22px;
+  height: 22px;
+  background: var(--tag-bg);
+  color: var(--ink-primary);
+  font-size: 0.6875rem;
+}
+
+/* ---- cards and sections -------------------------------------------------------------- */
+
+.card {
+  min-width: 0;
+  padding: var(--s-2xl);
+  border: 1px solid var(--rule-inner);
+  border-radius: var(--r-card);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+}
+
+.card-dark {
+  border-color: var(--bg-dark);
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* A card's head: what it is, a line on what it counts, and its status at the right. */
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-md);
+}
+
+.card-head > div {
+  min-width: 0;
+}
+
+.card-sub {
+  margin-top: 4px;
+  color: var(--ink-body);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+.card-head .chip-row {
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+/* Section eyebrow with its top hairline, on the drafting paper. */
+.section-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-xs) var(--s-lg);
+  margin-top: var(--s-3xl);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--rule-overview);
+}
+
+.callout {
+  display: grid;
+  gap: var(--s-sm);
+  padding: var(--s-md) 14px;
+  border-radius: var(--r-wallet);
+  background: var(--bg-subtle);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+.callout-cream {
+  background: var(--chip-cream-bg);
+}
+
+.callout-mint {
+  background: var(--chip-mint-bg);
+}
+
+.callout-rose {
+  background: var(--chip-rose-bg);
+}
+
+/* ---- forms ---------------------------------------------------------------------------- */
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  color: var(--ink-body);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 500;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--rule-input);
+  border-radius: var(--r-wallet);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-size: 0.875rem;
+  transition: border-color 120ms ease;
+}
+
+.input,
+.select {
+  height: 38px;
+  padding: 0 var(--s-md);
+}
+
+.textarea {
+  min-height: 84px;
+  padding: 9px var(--s-md);
+  line-height: 21px;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.input:hover:not(:disabled),
+.select:hover:not(:disabled),
+.textarea:hover:not(:disabled) {
+  border-color: var(--rule-hover);
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  border-color: var(--ink-primary);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--chip-rose-ink);
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap .icon {
+  position: absolute;
+  top: 50%;
+  right: var(--s-md);
+  translate: 0 -50%;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.input-unit {
+  position: relative;
+}
+
+.input-unit .input-usdc {
+  padding-right: 72px;
+  font-variant-numeric: tabular-nums;
+}
+
+.input-unit .unit {
+  position: absolute;
+  top: 50%;
+  right: var(--s-md);
+  translate: 0 -50%;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.field-hint,
+.field-error {
+  font-size: 0.75rem;
+  line-height: 1.4167;
+}
+
+.field-hint {
+  color: var(--ink-muted);
+}
+
+.field-error {
+  color: var(--chip-rose-ink);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--s-lg);
+}
+
+.span-all {
+  grid-column: 1 / -1;
+}
+
+.problems {
+  display: grid;
+  gap: 6px;
+  color: var(--chip-rose-ink);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+.problems li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-sm);
+}
+
+/* ---- meters and bars ------------------------------------------------------------------ */
+
+.meter,
+.appeal-track {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  border: 0;
+  overflow: clip;
+}
+
+.meter {
+  height: 8px;
+  border: 1px solid var(--rule-inner);
+  border-radius: var(--r-wallet);
+  background: var(--seg-locked);
+}
+
+.meter::-webkit-progress-bar {
+  background: transparent;
+}
+
+.meter::-webkit-progress-value {
+  border-radius: var(--r-wallet);
+  background: var(--seg-paid);
+}
+
+.meter::-moz-progress-bar {
+  border-radius: var(--r-wallet);
+  background: var(--seg-paid);
+}
+
+.appeal-track {
+  height: 38px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--appeal-track);
+}
+
+/* Chromium paints its own gray track over the element unless the bar part is cleared. */
+.appeal-track::-webkit-progress-bar {
+  background: transparent;
+}
+
+.appeal-track::-webkit-progress-value {
+  border-radius: var(--r-btn);
+  background: var(--appeal-fill);
+}
+
+.appeal-track::-moz-progress-bar {
+  border-radius: var(--r-btn);
+  background: var(--appeal-fill);
+}
+
+/* Escrow distribution: one stacked bar, segments in the order money leaves the escrow, each
+   carrying its figure where it has room for it. The figures are carbon: white on the greens is
+   2.6:1. */
+.escrow-bar {
+  display: flex;
+  height: 40px;
+  border: 1px solid var(--rule-inner);
+  border-radius: var(--r-wallet);
+  background: var(--seg-locked);
+  overflow: clip;
+}
+
+.escrow-seg {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* The locked remainder also absorbs the rounding of the segments before it. */
+.escrow-seg[data-kind='locked'] {
+  flex: 1 1 auto;
+  color: var(--ink-muted);
+}
+
+.seg-paid {
+  background: var(--seg-paid);
+}
+
+.seg-fee {
+  background: var(--seg-fee);
+}
+
+.seg-appeal {
+  background: var(--seg-appeal);
+}
+
+.seg-yours {
+  background: var(--seg-yours);
+}
+
+/* ---- numbers: totals, metrics strip, key–value rows ------------------------------------ */
+
+.escrow-total-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-md);
+}
+
+.big-value {
+  color: var(--ink-primary);
+  font-size: 1.75rem;
+  line-height: 1.2143;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.big-value-muted {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* A withdrawal: the button, and what there is to withdraw. */
+.escrow-actions {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+}
+
+.escrow-note {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+}
+
+/* The key under a bar: one tile per colored segment, its dot, its name and the same figure. */
+.escrow-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-md);
+  margin-top: 18px;
+  padding-top: var(--s-lg);
+  border-top: 1px solid var(--rule-inner);
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.metric-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-body);
+  font-size: 0.75rem;
+}
+
+.legend-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.metric-val {
+  color: var(--ink-primary);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-note {
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+}
+
+.kv-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--s-lg);
+  padding: var(--s-md) 0;
+  font-size: 0.8125rem;
+}
+
+.kv-row + .kv-row {
+  border-top: 1px solid var(--rule-inner);
+}
+
+.kv-label {
+  color: var(--ink-body);
+}
+
+.kv-val {
+  margin-left: auto;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.kv-val.ok {
+  color: var(--chip-mint-ink);
+}
+
+/* A row whose value is a list: the list takes the full width under its label. */
+.kv-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.kv-stack > .kv-label {
+  margin-bottom: 6px;
+}
+
+.kv-urgent {
+  color: var(--chip-rose-ink);
+}
+
+/* The same rows on a carbon card. */
+.kv-on-dark {
+  padding: var(--s-sm) 0;
+}
+
+.kv-on-dark .kv-label {
+  color: var(--ink-on-dark-muted);
+}
+
+.kv-on-dark + .kv-on-dark {
+  border-top-color: var(--rule-dark);
+}
+
+.on-dark .textlink {
+  font-size: 1.125rem;
+  line-height: 1.3333;
+  font-weight: 700;
+  text-decoration-color: var(--rule-dark);
+}
+
+.on-dark .textlink:hover {
+  text-decoration-color: var(--ink-on-dark);
+}
+
+/* Inverted light pill on a carbon card: bold amount, muted share. */
+/* Never stretched by the carbon card's column. */
+.stake-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-sm);
+  margin-top: var(--s-sm);
+  padding: 7px var(--s-md);
+  border-radius: var(--r-tag);
+  background: var(--tag-bg);
+  color: var(--ink-primary);
+}
+
+.stake-amount {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stake-meta {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+}
+
+.stake-rows {
+  margin-top: var(--s-md);
+}
+
+.card-head .big-value {
+  margin-top: 10px;
+}
+
+/* ---- checklist ------------------------------------------------------------------------ */
+
+.checklist {
+  border-top: 1px solid var(--rule-inner);
+}
+
+.card-head + .checklist {
+  margin-top: var(--s-lg);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  padding: var(--s-md) 0;
+  border-bottom: 1px solid var(--rule-inner);
+}
+
+.checklist-left {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* The mark sits on the first line of the criterion, whatever its length. */
+.checklist-left .icon {
+  margin-top: 3.5px;
+}
+
+.check-ok {
+  color: var(--chip-mint-ink);
+}
+
+.check-wait {
+  color: var(--ink-muted);
+}
+
+/* ---- evidence ------------------------------------------------------------------------ */
+
+.evidence-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm) var(--s-md);
+}
+
+.evidence-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.evidence-byline {
+  color: var(--ink-meta);
+  font-size: 0.75rem;
+}
+
+.evidence-note {
+  padding: var(--s-md) 14px;
+  border: 1px solid var(--rule-inner);
+  border-radius: var(--r-wallet);
+  background: var(--bg-subtle);
+  color: var(--ink-body);
+  font-size: 0.8125rem;
+  line-height: 1.5388;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-head + .evidence-note,
+.card-head + .evidence-list {
+  margin-top: 14px;
+}
+
+.evidence-note + .evidence-list {
+  margin-top: 14px;
+}
+
+.evidence-list {
+  border-top: 1px solid var(--rule-evidence);
+}
+
+.evidence-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-md);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-evidence);
+}
+
+.evidence-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.evidence-top-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-sm);
+  min-width: 0;
+}
+
+.evidence-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 2px 7px;
+  border-radius: var(--r-tag);
+  background: var(--tag-bg);
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  line-height: 1.0909;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.evidence-hash {
+  min-width: 0;
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  word-break: break-all;
+}
+
+.evidence-link-bar {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-left: auto;
+  padding: 6px var(--s-md);
+  border-radius: var(--r-btn);
+  background: var(--bg-link-bar);
+  color: var(--ink-on-dark);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 500;
+  transition: background-color 120ms ease;
+}
+
+.evidence-link-bar:hover {
+  background: var(--bg-link-bar-hover);
+}
+
+.evidence-link-bar:hover .icon {
+  translate: 2px -2px;
+}
+
+/* The tags standing in for a settled milestone's evidence open the same links. */
+.evidence-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-left: auto;
+}
+
+a.evidence-tag {
+  color: var(--ink-body);
+}
+
+a.evidence-tag:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---- courts and judges --------------------------------------------------------------- */
+
+.judge-meta {
+  margin-top: 6px;
+  color: var(--ink-body);
+  font-size: 0.8125rem;
+}
+
+.judge-list {
+  border-top: 1px solid var(--rule-inner);
+}
+
+.card-head + .judge-list {
+  margin-top: var(--s-lg);
+}
+
+.judge-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-inner);
+}
+
+.judge-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px var(--s-md);
+}
+
+.judge-id {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-sm);
+  min-width: 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.judge-address {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.judge-stake {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-sm);
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  text-align: right;
+}
+
+.judge-note {
+  padding-left: 28px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+}
+
+.judge-quote {
+  margin: 0;
+  padding-left: 28px;
+  color: var(--ink-body);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---- toast ---------------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  inset: auto 20px 20px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--s-md);
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 40px));
+  margin: 0;
+  padding: var(--s-md) var(--s-lg);
+  border: 0;
+  border-radius: var(--r-btn);
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.toast::backdrop {
+  background: transparent;
+}
+
+.toast-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  color: var(--ink-on-dark-soft);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.toast-close {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--ink-on-dark-soft);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.toast-close:hover {
+  color: var(--ink-on-dark);
+}
+
+.toast :focus-visible {
+  outline-color: var(--ink-on-dark);
+}
+
+/* ---- loading skeleton ----------------------------------------------------------------- */
+
+.skeleton-page {
+  display: grid;
+  gap: var(--s-lg);
+}
+
+.skeleton-row {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: var(--s-lg);
+}
+
+.skeleton {
+  border: 1px solid var(--rule-inner);
+  border-radius: var(--r-card);
+  background: var(--bg-subtle);
+}
+
+.sk-line {
+  width: 120px;
+  height: 15px;
+  border: 0;
+  border-radius: var(--r-badge);
+}
+
+.sk-title {
+  width: min(420px, 70%);
+  height: 28px;
+  border: 0;
+  border-radius: var(--r-badge);
+}
+
+.sk-card {
+  height: 220px;
+}
+
+.sk-card-tall {
+  height: 320px;
+}
+
+.sk-stepper {
+  height: 96px;
+}
+
+/* Until the polyfill lands, a popover that is not open must not flash open. */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.case-slot {
+  display: grid;
+  gap: var(--s-xs);
+}
+
+.page-error {
+  margin-bottom: var(--s-lg);
+}
+
+.evidence-items {
+  display: grid;
+  gap: var(--s-md);
+}
+
+.field.grow {
+  flex: 1 1 200px;
+}
+
+/* ---- motion: entrance only, compositor properties only, and off when asked ----------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link::after {
+    transition: transform 180ms ease;
+  }
+
+  .btn:active:not(:disabled) {
+    translate: 0 1px;
+  }
+
+  .btn {
+    transition: background-color 120ms ease, border-color 120ms ease, translate 120ms ease;
+  }
+
+  .evidence-link-bar .icon {
+    transition: translate 120ms ease;
+  }
+
+  .chip-row > .chip {
+    animation: chip-rise 300ms var(--ease) backwards;
+  }
+
+  .chip-row > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .chip-row > :nth-child(3) {
+    animation-delay: 130ms;
+  }
+
+  .chip-row > :nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .escrow-seg {
+    transform-origin: left;
+    animation: seg-grow 350ms var(--ease) backwards;
+  }
+
+  .escrow-seg:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .escrow-seg:nth-child(3) {
+    animation-delay: 180ms;
+  }
+
+  .escrow-seg:nth-child(4) {
+    animation-delay: 270ms;
+  }
+
+  .escrow-seg:nth-child(5) {
+    animation-delay: 360ms;
+  }
+
+  .appeal-track::-webkit-progress-value,
+  .meter::-webkit-progress-value {
+    transition: inline-size 600ms var(--ease);
+  }
+
+  @starting-style {
+    .appeal-track::-webkit-progress-value,
+    .meter::-webkit-progress-value {
+      inline-size: 0;
+    }
+  }
+
+  .nav-links:popover-open,
+  .todo-list:popover-open {
+    transition: opacity 180ms ease, translate 180ms ease, display 180ms ease, overlay 180ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    .nav-links:popover-open,
+    .todo-list:popover-open {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+
+  .toast {
+    transition: opacity 180ms ease, translate 180ms ease;
+  }
+
+  @starting-style {
+    .toast {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  .skeleton {
+    animation: skeleton-pulse 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes chip-rise {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+@keyframes seg-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes skeleton-pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.55;
+  }
+}
+
+/* ---- short topbars (≤ 960px) --------------------------------------------------------- */
+
+/* Logo, nav links and both pills stop fitting side by side around 890px, so from DESIGN.md's
+   stacking breakpoint down the todo button is its icon and count. The wallet pill keeps the
+   balance; the address in its options goes at the same breakpoint (lib/hooks.ts). */
+@media (max-width: 960px) {
+  .todo-btn {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .todo-label {
+    display: none;
+  }
+
+  /* Without its label the count leaves the brackets and rides the corner as a badge. */
+  .todo-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border: 2px solid var(--bg-paper);
+    border-radius: var(--r-pill);
+    background: var(--chip-rose-bg);
+    color: var(--chip-rose-ink);
+    line-height: 1;
+  }
+
+  .todo-count::before,
+  .todo-count::after {
+    content: none;
+  }
+
+  .todo-count[data-empty='true'] {
+    background: var(--chip-neutral-bg);
+    color: var(--ink-body);
+  }
+
+  /* The 34px button still offers a 44px target. */
+  .todo-btn::after {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+  }
+}
+
+/* ---- narrow screens (≤ 760px) -------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .topbar-inner {
+    gap: 6px;
+    height: 56px;
+  }
+
+  .brand svg {
+    height: 28px;
+  }
+
+  .nav {
+    order: 3;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--rule-overview);
+    border-radius: var(--r-wallet);
+    background: var(--bg-card);
+    color: var(--ink-primary);
+    anchor-name: --menu-btn;
+  }
+
+  /* The list is a popover here and an inline row above this width; the markup follows
+     the same breakpoint, so hide it until the popover attribute arrives. */
+  .nav-links:not([popover]) {
+    display: none;
+  }
+
+  .nav-links:is(:popover-open, .\:popover-open) {
+    position: fixed;
+    inset: auto;
+    top: 56px;
+    top: anchor(--menu-btn bottom);
+    right: var(--s-md);
+    display: grid;
+    gap: 2px;
+    width: min(84vw, 18rem);
+    max-height: calc(100dvh - 72px);
+    margin: var(--s-sm) 0 0;
+    padding: var(--s-sm);
+    border: 1px solid var(--rule-overview);
+    border-radius: var(--r-card);
+    background: var(--bg-card);
+    color: var(--ink-primary);
+    overflow: auto;
+  }
+
+  .nav-links .nav-link {
+    height: 44px;
+    padding-inline: var(--s-md);
+    border-radius: var(--r-wallet);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .nav-links .nav-link::after {
+    inset-inline: var(--s-md);
+    bottom: 0;
+  }
+
+  .nav-links .nav-link:hover,
+  .nav-links .nav-link[aria-current='page'] {
+    background: var(--bg-subtle);
+  }
+
+  .topbar-actions {
+    gap: var(--s-sm);
+  }
+
+  .wallet-pill {
+    padding: 0 10px;
+  }
+
+  /* No room for the balance here; the chain bar under the topbar shows it. */
+  .pill-sep,
+  .pill-balance {
+    display: none;
+  }
+
+  /* The 34px pill still offers a 44px target. */
+  .wallet-pill::after {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+  }
+
+  .todo-list {
+    right: var(--s-md);
+    width: min(92vw, 24rem);
+    /* `vw` counts a classic scrollbar; this keeps the card inside the page's own margins. */
+    max-width: calc(100% - 2 * var(--s-md));
+  }
+
+  .chainbar-inner {
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: var(--s-lg);
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn-sm,
+  .btn-quiet {
+    min-height: 40px;
+  }
+
+  .input,
+  .select {
+    height: 44px;
+  }
+
+  /* DESIGN.md: the escrow metrics strip stacks at ≤ 760px. */
+  .escrow-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .toast {
+    inset: auto var(--s-md) var(--s-md) var(--s-md);
+    width: auto;
+    max-width: none;
+  }
+
+  .skeleton-row {
+    grid-template-columns: 1fr;
+  }
+}

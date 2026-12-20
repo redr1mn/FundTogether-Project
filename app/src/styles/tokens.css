@@ -1,0 +1,86 @@
+/*
+ * Design tokens. Every value is from DESIGN.md (front-matter and prose), under the same name.
+ * Surfaces, rules, chips and bar segments are the exact reference hex. Only the three gray
+ * inks differ: the reference #777777 / #888888 / #999999 give 4.48 / 3.54 / 2.85 on white and
+ * less on paper, below the 4.5:1 WCAG AA asks of 11–14px text. They are darkened to the
+ * lightest double gray that passes on drafting paper (#f2f2f3), the darkest light surface
+ * in the system, so a token is safe wherever it lands.
+ */
+:root {
+  color-scheme: light;
+
+  --font: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Surfaces */
+  --bg-paper: #f2f2f3;
+  --bg-card: #ffffff;
+  --bg-subtle: #f9f9fa;
+  --bg-dark: #111111;
+  --bg-black: #000000;
+  --bg-link-bar: #1a1a1a;
+  --bg-primary-hover: #262626;
+  --bg-link-bar-hover: #333333;
+
+  /* Ink. #666666: 5.1:1 on paper, 5.7:1 on white. #6e6e6e: 4.6:1 on paper, 5.1:1 on white. */
+  --ink-primary: #111111;
+  --ink-logo: #121212;
+  --ink-body: #666666;
+  --ink-muted: #6e6e6e;
+  --ink-meta: #6e6e6e;
+  --ink-on-dark-muted: #aaaaaa;
+  --ink-on-dark-soft: #bbbbbb;
+  --ink-on-dark: #ffffff;
+
+  /* Rules */
+  --rule-inner: #eeeeee;
+  --rule-overview: #e4e4e4;
+  --rule-band: #e5e5e5;
+  --rule-evidence: #dddddd;
+  --rule-input: #d4d4d4;
+  --rule-hover: #cccccc;
+  --rule-hover-strong: #bbbbbb;
+  --rule-dark: #333333;
+
+  /* Chips, tags, verdicts */
+  --chip-neutral-bg: #f4f4f4;
+  --tag-bg: #f3f3f3;
+  --chip-cream-bg: #fff9df;
+  --chip-mint-bg: #e6f6ed;
+  --chip-mint-ink: #256d4b;
+  --chip-rose-bg: #fdeaea;
+  --chip-rose-ink: #a13c3c;
+  --pass-bg: #2e6b4f;
+  --pass-ink: #ffffff;
+
+  /* Escrow and appeal segments. Never set white text on the greens: 2.6:1. */
+  --seg-paid: #11b87b;
+  --seg-fee: #6cc9a4;
+  --seg-appeal: #f3d345;
+  --seg-yours: #4f8ef0;
+  --seg-locked: #f6f6f7;
+  --appeal-track: #222222;
+  --appeal-fill: #10b878;
+
+  /* Shape */
+  --r-card: 12px;
+  --r-btn: 10px;
+  --r-wallet: 8px;
+  --r-chip: 6px;
+  --r-tag: 5px;
+  --r-badge: 4px;
+  --r-pill: 9999px;
+
+  /* Space */
+  --s-xs: 4px;
+  --s-sm: 8px;
+  --s-md: 12px;
+  --s-lg: 16px;
+  --s-xl: 20px;
+  --s-2xl: 24px;
+  --s-3xl: 28px;
+  --s-4xl: 32px;
+  --s-5xl: 36px;
+  --page-bottom: 48px;
+}

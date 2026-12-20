@@ -1,0 +1,561 @@
+/* Page-level layout: the list, the campaign ledger, the creation form, the Judge desk. */
+
+/* ---- page head ------------------------------------------------------------------------ */
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-lg);
+}
+
+.page-head-main {
+  min-width: 0;
+}
+
+.page-head .eyebrow {
+  margin-bottom: var(--s-xs);
+}
+
+.lede {
+  max-width: 70ch;
+  margin-top: var(--s-sm);
+  color: var(--ink-body);
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-md);
+}
+
+.footnote {
+  margin-top: var(--s-3xl);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+}
+
+/* ---- list of campaigns ---------------------------------------------------------------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--s-lg);
+  margin-top: var(--s-xl);
+}
+
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-md);
+  padding: var(--s-xl);
+  transition: border-color 120ms ease;
+}
+
+.campaign-card:hover {
+  border-color: var(--rule-hover);
+}
+
+.campaign-card .card-title {
+  line-height: 1.3;
+}
+
+.campaign-card .summary {
+  color: var(--ink-body);
+}
+
+.campaign-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--s-md);
+  margin-top: auto;
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+.amount {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.den {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px var(--s-sm);
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+}
+
+.empty {
+  max-width: 44rem;
+  margin: var(--s-3xl) auto 0;
+  text-align: center;
+}
+
+.empty .card {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-lg);
+  padding: var(--s-5xl) var(--s-2xl);
+}
+
+.empty p {
+  max-width: 52ch;
+  color: var(--ink-body);
+}
+
+/* ---- campaign: header ----------------------------------------------------------------- */
+
+/* The header sits 24px under the topbar: that is the page's own top padding. */
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-md);
+}
+
+.campaign-head .chip-row {
+  margin-top: 10px;
+}
+
+.campaign-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--s-lg);
+  margin-top: var(--s-md);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+/* ---- campaign: escrow overview and creator anchor -------------------------------------- */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: var(--s-lg);
+  align-items: stretch;
+  margin-top: var(--s-lg);
+}
+
+.total-caption {
+  margin-top: 2px;
+  color: var(--ink-body);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+.creator-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+}
+
+.creator-head > div {
+  min-width: 0;
+}
+
+.creator-name {
+  color: var(--ink-on-dark);
+  font-size: 1.125rem;
+  line-height: 1.3333;
+  font-weight: 700;
+}
+
+.creator-role {
+  color: var(--ink-on-dark-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+}
+
+.creator-head .chip-invert {
+  margin-left: auto;
+}
+
+.creator-note {
+  margin-top: 18px;
+  color: var(--ink-on-dark-soft);
+  overflow-wrap: anywhere;
+}
+
+.creator-stake-box {
+  margin-top: var(--s-xl);
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-dark);
+}
+
+.stake-label {
+  color: var(--ink-on-dark-muted);
+  font-size: 0.75rem;
+}
+
+.creator-foot {
+  margin-top: 14px;
+  color: var(--ink-on-dark-muted);
+  font-size: 0.75rem;
+}
+
+/* ---- campaign: milestone stepper and sections ----------------------------------------- */
+
+/* As many equal slots as fit three-across, so one to three milestones fill the row as on the
+   reference sheet and more wrap. */
+.milestone-stepper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--s-md);
+  margin-top: var(--s-4xl);
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-sm);
+  padding: var(--s-lg) 18px;
+  border: 1px solid var(--rule-inner);
+  border-radius: var(--r-card);
+  background: var(--bg-card);
+  color: inherit;
+  transition: border-color 150ms ease;
+}
+
+.step-card:hover {
+  border-color: var(--rule-hover);
+}
+
+/* The active milestone keeps the carbon border (DESIGN.md: "locks to #111111"). */
+.step-card.is-active {
+  border-color: var(--ink-primary);
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-sm);
+}
+
+.step-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 700;
+}
+
+.step-amount {
+  color: var(--ink-primary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-title {
+  line-height: 1.4286;
+  font-weight: 500;
+}
+
+.milestone-section {
+  margin-top: var(--s-5xl);
+  scroll-margin-top: var(--s-md);
+}
+
+.milestone-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-lg);
+  padding: var(--s-xl) 0 var(--s-lg);
+  border-top: 1px solid var(--rule-band);
+}
+
+.milestone-band-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.milestone-title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  outline: none;
+}
+
+.milestone-band-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ml2-grid {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: var(--s-lg);
+  align-items: start;
+}
+
+.ml2-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-lg);
+}
+
+/* The action rail: stays in view while the evidence and the rulings are read. */
+.rail {
+  position: sticky;
+  top: var(--s-lg);
+  min-width: 0;
+}
+
+.compact-grid {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr;
+  gap: var(--s-lg);
+}
+
+.subhead {
+  margin-bottom: var(--s-xs);
+  color: var(--ink-body);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 500;
+}
+
+/* An action next to the sentence that explains it. */
+.act {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-md);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--rule-inner);
+}
+
+.act-note {
+  color: var(--ink-body);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+/* ---- campaign: the appeal crowdfund --------------------------------------------------- */
+
+.appeal-amounts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule-inner);
+  border-bottom: 1px solid var(--rule-inner);
+}
+
+.appeal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-sm);
+}
+
+.appeal-val {
+  color: var(--ink-primary);
+  font-size: 1.375rem;
+  line-height: 1.2727;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.appeal-label {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  text-align: right;
+}
+
+.appeal-divider {
+  height: 1px;
+  background: var(--rule-inner);
+}
+
+.appeal-bar {
+  position: relative;
+}
+
+/* The pill keeps the figures on carbon: white on the emerald fill is 2.6:1. */
+.appeal-bar-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.appeal-bar-pill {
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+  font-size: 0.75rem;
+  line-height: 1.4167;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.appeal-rules {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-body);
+  font-size: 0.75rem;
+  line-height: 18px;
+}
+
+.appeal-rules strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.appeal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.partial-form {
+  display: grid;
+  gap: var(--s-sm);
+  padding: var(--s-md);
+  border: 1px solid var(--rule-overview);
+  border-radius: var(--r-btn);
+  background: var(--bg-subtle);
+}
+
+.partial-input-row {
+  display: flex;
+  gap: var(--s-sm);
+}
+
+.partial-input-row .input {
+  flex: 1;
+}
+
+/* ---- create campaign ------------------------------------------------------------------ */
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: var(--s-lg);
+  align-items: start;
+  margin-top: var(--s-xl);
+}
+
+.form-stack {
+  display: grid;
+  gap: var(--s-lg);
+  min-width: 0;
+}
+
+.form-card {
+  display: grid;
+  gap: var(--s-lg);
+}
+
+.form-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+}
+
+.form-card-head .card-title {
+  font-size: 1.125rem;
+  line-height: 1.3333;
+}
+
+.form-card-head .btn-quiet {
+  margin-left: auto;
+}
+
+.evidence-item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-sm);
+}
+
+.evidence-item .ref {
+  grid-column: 2 / -1;
+}
+
+.evidence-item .btn-quiet {
+  width: 34px;
+  padding: 0;
+}
+
+/* ---- ≤ 960px: every multi-column grid stacks, the rail stops sticking ------------------ */
+
+@media (max-width: 960px) {
+  .overview-grid,
+  .ml2-grid,
+  .compact-grid,
+  .milestone-stepper,
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rail {
+    position: static;
+  }
+
+  /* One withdrawal per line: the note wraps under its button. */
+  .escrow-actions {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+
+/* ---- ≤ 760px ------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    margin-top: var(--s-lg);
+  }
+
+  .campaign-card {
+    padding: var(--s-lg);
+  }
+
+  .form-layout {
+    margin-top: var(--s-lg);
+  }
+
+  .evidence-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .evidence-item .url {
+    grid-column: 1 / -1;
+  }
+
+  .evidence-item .ref {
+    grid-column: 1 / -1;
+  }
+
+  .act {
+    grid-template-columns: 1fr;
+  }
+}

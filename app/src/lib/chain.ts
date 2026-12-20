@@ -18,8 +18,9 @@ import {
   type TransactionReceipt,
 } from 'viem'
 import { mnemonicToAccount } from 'viem/accounts'
-import abiJson from './generated/abi.json'
-import deploymentJson from './generated/deployment.json'
+// Written by `dev/start.mjs` and `dev/deploy.mjs`; not in git.
+import abiJson from '../generated/abi.json'
+import deploymentJson from '../generated/deployment.json'
 
 type Deployment = {
   chainId: number

@@ -1,0 +1,229 @@
+/* Reset, element defaults, the type scale and the page shell. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--s-lg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  font: 400 0.875rem/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+hr {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+hr {
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+/* Focus rings on the two dark surfaces. */
+.on-dark :focus-visible,
+.chainbar :focus-visible {
+  outline-color: var(--ink-on-dark);
+}
+
+/* ---- helpers ------------------------------------------------------------------------ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -64px;
+  left: var(--s-lg);
+  z-index: 100;
+  padding: var(--s-md) var(--s-lg);
+  border-radius: var(--r-btn);
+  background: var(--bg-dark);
+  color: var(--ink-on-dark);
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: var(--s-sm);
+}
+
+.container {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: var(--s-lg);
+}
+
+.page {
+  padding-block: var(--s-2xl) var(--page-bottom);
+  outline: none;
+}
+
+.stack > * + * {
+  margin-block-start: var(--s-lg);
+}
+
+/* ---- type scale (px at the default 16px root; rem so it follows the reader's setting) ---- */
+
+.t-display {
+  font-size: 1.75rem;
+  line-height: 1.2143;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.t-body-sm {
+  font-size: 0.8125rem;
+  line-height: 1.4615;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  line-height: 1.3636;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--ink-body);
+}
+
+.meta {
+  color: var(--ink-muted);
+}
+
+/* The ink of a status mark: the color of the chip it stands in for. */
+.tone-mint {
+  color: var(--chip-mint-ink);
+}
+
+.tone-rose {
+  color: var(--chip-rose-ink);
+}
+
+.tone-cream {
+  color: var(--ink-primary);
+}
+
+.tone-neutral {
+  color: var(--ink-muted);
+}
+
+/* Inline link inside running text: underlined, so it is not marked by color alone. */
+.textlink {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-hover-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms ease;
+}
+
+.textlink:hover {
+  text-decoration-color: var(--ink-primary);
+}
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- shell ------------------------------------------------------------------------------ */
+
+@media (max-width: 760px) {
+  .container {
+    padding-inline: var(--s-md);
+  }
+
+  .page {
+    padding-block: var(--s-lg) 36px;
+  }
+
+  .t-display {
+    font-size: 1.375rem;
+    line-height: 1.2727;
+  }
+}
