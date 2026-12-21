@@ -21,4 +21,10 @@ Follow-up 2026-12-20 (after `app/src/` was split into `pages/`, `components/`, `
 - `python -I _tools/links.py --skip lib` — 28 files, 79 links and inputs checked, 0 broken (skipping `contracts/lib/`).
 - Not rerun: `npm run seed` (writes to the local chain; `app/scripts/seed.mjs` and `contracts/` are unchanged) and the research checks (`research/` is unchanged since the follow-up above).
 
+Follow-up 2026-12-21 (after `1487c2b` ignoring `.impeccable/`, `02a3a23` inlining `fundtogether-logo.svg` via `virtual:fundtogether-logo`, and adding untracked `app/UX-CHECKLIST.md`; `contracts/`, `app/scripts/seed.mjs`, `research/`, and `research_notes/` untouched since `44e7913`):
+- `npm --prefix app run typecheck` (`tsc --noEmit`) — exit 0.
+- `npm --prefix app run build` (`tsc --noEmit && vite build`) — exit 0, 509 modules, built in 4.27s (Rollup warns `dist/assets/index-MVEF1ywp.js` is 613.26 kB > 500 kB).
+- `python -I _tools/links.py --skip lib` — 29 files, 93 links and inputs checked, 0 broken (includes untracked `app/UX-CHECKLIST.md`; skipping `contracts/lib/`).
+- Not rerun: `npm test`, `npm run seed`, `python -I _tools/index.py research_notes/judge-court-limits`, and the research checks (`contracts/`, `app/scripts/seed.mjs`, `research_notes/`, and `research/` are unchanged since the 2026-12-20 follow-ups above).
+
 A loop passes when all checks above are green and `docs/SPEC.md`, `docs/DECISIONS.md`, and the contracts share the same version (line 1 of `docs/SPEC.md`).
