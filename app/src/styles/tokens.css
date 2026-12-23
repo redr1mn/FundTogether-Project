@@ -1,10 +1,8 @@
 /*
  * Design tokens. Every value is from DESIGN.md (front-matter and prose), under the same name.
- * Surfaces, rules, chips and bar segments are the exact reference hex. Only the three gray
- * inks differ: the reference #777777 / #888888 / #999999 give 4.48 / 3.54 / 2.85 on white and
- * less on paper, below the 4.5:1 WCAG AA asks of 11–14px text. They are darkened to the
- * lightest double gray that passes on drafting paper (#f2f2f3), the darkest light surface
- * in the system, so a token is safe wherever it lands.
+ * Cool Zinc drafting paper (#f6f7f9) with crisp white ledger cards (#ffffff) and WCAG AA grays:
+ * #4b5563 achieves 7.05:1 on paper and 6.50:1 on neutral chips (#eceef2);
+ * #646b78 achieves 5.02:1 on paper and 4.63:1 on neutral chips.
  */
 :root {
   color-scheme: light;
@@ -14,38 +12,39 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* Surfaces */
-  --bg-paper: #f2f2f3;
+  --bg-paper: #f6f7f9;
   --bg-card: #ffffff;
-  --bg-subtle: #f9f9fa;
+  --bg-subtle: #f9fafb;
   --bg-dark: #111111;
   --bg-black: #000000;
   --bg-link-bar: #1a1a1a;
   --bg-primary-hover: #262626;
   --bg-link-bar-hover: #333333;
 
-  /* Ink. #666666: 5.1:1 on paper, 5.7:1 on white. #6e6e6e: 4.6:1 on paper, 5.1:1 on white. */
+  /* Ink */
   --ink-primary: #111111;
   --ink-logo: #121212;
-  --ink-body: #666666;
-  --ink-muted: #6e6e6e;
-  --ink-meta: #6e6e6e;
+  --ink-body: #4b5563;
+  --ink-muted: #646b78;
+  --ink-meta: #646b78;
   --ink-on-dark-muted: #aaaaaa;
-  --ink-on-dark-soft: #bbbbbb;
+  --ink-on-dark-soft: #b0b8c5;
   --ink-on-dark: #ffffff;
 
   /* Rules */
-  --rule-inner: #eeeeee;
-  --rule-overview: #e4e4e4;
-  --rule-band: #e5e5e5;
-  --rule-evidence: #dddddd;
-  --rule-input: #d4d4d4;
-  --rule-hover: #cccccc;
-  --rule-hover-strong: #bbbbbb;
+  --rule-inner: #e5e7eb;
+  --rule-overview: #dce0e8;
+  --rule-band: #dfe3ea;
+  --rule-evidence: #d5dae3;
+  --rule-input: #cbd2dc;
+  --rule-hover: #bfc7d4;
+  --rule-hover-strong: #b0b8c5;
   --rule-dark: #333333;
 
   /* Chips, tags, verdicts */
-  --chip-neutral-bg: #f4f4f4;
-  --tag-bg: #f3f3f3;
+  --chip-neutral-bg: #eceef2;
+  --chip-neutral-border: #dce0e8;
+  --tag-bg: #eceef2;
   --chip-cream-bg: #fff9df;
   --chip-mint-bg: #e6f6ed;
   --chip-mint-ink: #256d4b;
@@ -59,7 +58,7 @@
   --seg-fee: #6cc9a4;
   --seg-appeal: #f3d345;
   --seg-yours: #4f8ef0;
-  --seg-locked: #f6f6f7;
+  --seg-locked: #f1f3f6;
   --appeal-track: #222222;
   --appeal-fill: #10b878;
 

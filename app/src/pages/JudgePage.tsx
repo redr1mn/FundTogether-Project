@@ -36,18 +36,10 @@ export function JudgePage({ ctx }: { ctx: Ctx }) {
     <>
       <header className="page-head">
         <div className="page-head-main">
-          <p className="eyebrow">Tòa phán quyết</p>
           <h1 className="t-display">Judge</h1>
-          <p className="lede">
-            Ai cũng làm Judge được bằng cách nạp tiền cọc. Mỗi ghế một phiếu, bỏ kín kèm lý do; Judge nhận phí khi
-            phiếu của mình được tính.
-          </p>
         </div>
       </header>
 
-      <div className="section-eyebrow">
-        <p className="eyebrow">Cọc của bạn</p>
-      </div>
       <div className="overview-grid">
         <section className="card stack" aria-labelledby="stake-title">
           <div className="card-head">
@@ -70,7 +62,7 @@ export function JudgePage({ ctx }: { ctx: Ctx }) {
             }}
           >
             <div className="field grow">
-              <label className="field-label" htmlFor="stake-amount">
+              <label className="sr-only" htmlFor="stake-amount">
                 Số {SYMBOL}
               </label>
               <div className="input-unit">
@@ -155,7 +147,7 @@ export function JudgePage({ ctx }: { ctx: Ctx }) {
                     <a className="textlink" href={`#c/${c.campaignId}`}>
                       {campaign?.terms.title ?? `Campaign #${String(c.campaignId)}`}
                     </a>
-                    {info && <span className="muted"> · milestone {indexLabel(Number(c.milestoneId))}: {info.title}</span>}
+                    {info && <span className="muted"> · Milestone {indexLabel(Number(c.milestoneId))}: {info.title}</span>}
                   </p>
                   <CourtCard ctx={ctx} c={c} />
                 </div>
@@ -233,9 +225,6 @@ function Seat({ ctx, c }: { ctx: Ctx; c: Case }) {
 
   return (
     <>
-      <div className="section-eyebrow">
-        <p className="eyebrow">Vụ xét của bạn</p>
-      </div>
       <div className="ml2-grid">
         <div className="ml2-left">
           <section className="card stack" aria-labelledby="seat-check-title">
@@ -366,7 +355,7 @@ function Seat({ ctx, c }: { ctx: Ctx; c: Case }) {
                 {campaign.terms.title}
               </a>
               <br />
-              milestone {indexLabel(index)}
+              Milestone {indexLabel(index)}
               {info && `: ${info.title}`}
             </p>
             <div className="creator-stake-box">

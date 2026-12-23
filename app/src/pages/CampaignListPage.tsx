@@ -29,12 +29,7 @@ export function CampaignListPage({ ctx }: { ctx: Ctx }) {
     <>
       <header className="page-head">
         <div className="page-head-main">
-          <p className="eyebrow">Tài trợ có nghiệm thu</p>
           <h1 className="t-display">Campaign</h1>
-          <p className="lede">
-            Tiền tài trợ nằm trong escrow và chỉ được chi theo từng milestone, sau khi tòa Judge bốc ngẫu nhiên đủ
-            phiếu PASS.
-          </p>
         </div>
         <div className="page-actions">
           <a className="btn btn-primary" href="#create">
@@ -75,7 +70,7 @@ function CampaignCard({ campaign: c, now }: { campaign: Campaign; now: bigint })
   } else if (c.state === CampaignState.REFUNDING) {
     figure = (
       <span className="amount">
-        Quỹ hoàn {usdc(c.refundPool)} <span className="den">{SYMBOL}</span>
+        {usdc(c.refundPool)} <span className="den">{SYMBOL} hoàn lại</span>
       </span>
     )
     aside = (

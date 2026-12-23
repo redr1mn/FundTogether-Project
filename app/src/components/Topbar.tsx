@@ -151,7 +151,12 @@ export function TodoButton({ todos }: { todos: Todo[] }) {
               <li key={todo.id}>
                 <a className="todo-item" href={todo.href} onClick={() => hidePopover(list.current)}>
                   <span>{todo.text}</span>
-                  <span className="todo-where">{todo.where}</span>
+                  <span className="todo-meta">
+                    <span className="todo-where">{todo.where}</span>
+                    {todo.left && (
+                      <span className={`todo-time tabular${todo.urgent ? ' is-urgent' : ''}`}>· {todo.left}</span>
+                    )}
+                  </span>
                   <Icon name="arrow-up-right" size={14} />
                 </a>
               </li>

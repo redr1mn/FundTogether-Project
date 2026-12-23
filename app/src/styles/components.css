@@ -213,7 +213,6 @@
   position: fixed;
   inset: auto;
   top: 56px;
-  top: anchor(--todo-btn bottom);
   right: max(var(--s-lg), calc((100% - 1160px) / 2 + var(--s-lg)));
   width: min(92vw, 24rem);
   max-height: calc(100dvh - 80px);
@@ -224,6 +223,15 @@
   background: var(--bg-card);
   color: var(--ink-primary);
   overflow: auto;
+}
+
+@supports (justify-self: anchor-center) {
+  .todo-list {
+    position-anchor: --todo-btn;
+    top: anchor(bottom);
+    inset-inline: var(--s-md);
+    justify-self: anchor-center;
+  }
 }
 
 .todo-list:is(:popover-open, .\:popover-open) {
@@ -259,12 +267,30 @@
   color: var(--ink-muted);
 }
 
-.todo-where {
+.todo-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
   color: var(--ink-muted);
   font-size: 0.75rem;
+}
+
+.todo-where {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.todo-time {
+  flex: none;
+  white-space: nowrap;
+}
+
+.todo-time.is-urgent {
+  color: var(--chip-rose-ink);
+  font-weight: 500;
 }
 
 .todo-empty {
@@ -450,6 +476,7 @@
 }
 
 .chip-neutral {
+  border: 1px solid var(--chip-neutral-border);
   background: var(--chip-neutral-bg);
   color: var(--ink-body);
 }
@@ -1207,6 +1234,7 @@
   align-items: center;
   flex: none;
   padding: 2px 7px;
+  border: 1px solid var(--chip-neutral-border);
   border-radius: var(--r-tag);
   background: var(--tag-bg);
   color: var(--ink-muted);
@@ -1469,7 +1497,11 @@ a.evidence-tag:hover {
 }
 
 .field.grow {
-  flex: 1 1 200px;
+  flex: 1 1 160px;
+}
+
+.btn-row .input {
+  height: 44px;
 }
 
 /* ---- motion: entrance only, compositor properties only, and off when asked ----------- */
@@ -1737,10 +1769,15 @@ a.evidence-tag:hover {
   }
 
   .todo-list {
-    right: var(--s-md);
     width: min(92vw, 24rem);
     /* `vw` counts a classic scrollbar; this keeps the card inside the page's own margins. */
     max-width: calc(100% - 2 * var(--s-md));
+  }
+
+  @supports not (justify-self: anchor-center) {
+    .todo-list {
+      right: var(--s-md);
+    }
   }
 
   .chainbar-inner {

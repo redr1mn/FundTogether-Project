@@ -5,7 +5,7 @@
 .page-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: var(--s-lg);
 }
@@ -41,17 +41,33 @@
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: var(--s-lg);
   margin-top: var(--s-xl);
+}
+
+.card-grid > li {
+  display: flex;
+  min-width: 0;
 }
 
 .campaign-card {
   display: flex;
   flex-direction: column;
   gap: var(--s-md);
+  width: 100%;
+  height: 100%;
   padding: var(--s-xl);
   transition: border-color 120ms ease;
+}
+
+.campaign-card .meter {
+  margin-top: auto;
+}
+
+.campaign-card .meter + .campaign-foot {
+  margin-top: 0;
 }
 
 .campaign-card:hover {
@@ -69,7 +85,7 @@
 .campaign-foot {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 2px var(--s-md);
   margin-top: auto;
@@ -77,13 +93,19 @@
   line-height: 1.4615;
 }
 
+/* DESIGN.md numeric-appeal scale (22px / 28px, weight 500, tabular-nums). */
 .amount {
+  color: var(--ink-primary);
+  font-size: 1.375rem;
+  line-height: 1.2727;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .den {
   color: var(--ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4615;
   font-weight: 400;
 }
 
@@ -92,6 +114,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px var(--s-sm);
+  padding-top: var(--s-md);
+  border-top: 1px solid var(--rule-inner);
   color: var(--ink-muted);
   font-size: 0.75rem;
   line-height: 1.4167;
@@ -307,6 +331,10 @@
   grid-template-columns: 1.75fr 1fr;
   gap: var(--s-lg);
   align-items: start;
+}
+
+.overview-grid + .ml2-grid {
+  margin-top: var(--s-lg);
 }
 
 .ml2-left {
@@ -532,6 +560,7 @@
 @media (max-width: 760px) {
   .card-grid {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
     margin-top: var(--s-lg);
   }
 

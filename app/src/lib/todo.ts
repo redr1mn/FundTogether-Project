@@ -14,14 +14,16 @@ import {
   type Snapshot,
 } from './data'
 import { campaignPath } from './context'
+import { urgent } from './display'
 
-export type Todo = { id: string; text: string; where: string; href: string }
+export type Todo = { id: string; text: string; where: string; href: string; left?: string; urgent?: boolean }
 
 export function todosFor(snap: Snapshot): Todo[] {
   const me = snap.me.address
   const todos: Todo[] = []
   const campaign = (id: bigint) => snap.campaigns.find((c) => c.id === id)
   const where = (id: bigint) => `#${id} ${campaign(id)?.terms.title ?? 'campaign'}`
+  const timing = (deadline: bigint) => ({ left: timeLeft(snap.now, deadline), urgent: urgent(snap.now, deadline) })
 
   for (const c of snap.campaigns) {
     if (canSettle(c, snap.cases, snap.now))
@@ -51,9 +53,10 @@ export function todosFor(snap: Snapshot): Todo[] {
       if (c.state === CampaignState.ACTIVE && m.state === MilestoneState.AWAITING && snap.now < m.deadline)
         todos.push({
           id: `evidence-${c.id}`,
-          text: `Nộp ${m.submissions === 0 ? '' : 'lại '}bằng chứng cho milestone ${c.current + 1} (${timeLeft(snap.now, m.deadline)})`,
+          text: `Nộp ${m.submissions === 0 ? '' : 'lại '}bằng chứng cho milestone ${c.current + 1}`,
           where: where(c.id),
           href: `#${campaignPath(c.id, c.current)}`,
+          ...timing(m.deadline),
         })
     }
   }
@@ -61,9 +64,21 @@ export function todosFor(snap: Snapshot): Todo[] {
   for (const c of snap.cases) {
     if (c.state !== CaseState.DRAWING || snap.now >= c.drawDeadline) continue
     if (BigInt(c.seed) === 0n)
-      todos.push({ id: `seed-${c.id}`, text: 'Chốt số ngẫu nhiên để tòa nhận ghế được', where: `tòa #${c.id}`, href: '#judge' })
+      todos.push({
+        id: `seed-${c.id}`,
+        text: 'Chốt số ngẫu nhiên để tòa nhận ghế được',
+        where: `tòa #${c.id}`,
+        href: '#judge',
+        ...timing(c.drawDeadline),
+      })
     else if (claimBlocker(snap, c, campaign(c.campaignId)) === null)
-      todos.push({ id: `seat-${c.id}`, text: 'Nhận ghế', where: `tòa #${c.id}`, href: '#judge' })
+      todos.push({
+        id: `seat-${c.id}`,
+        text: 'Nhận ghế',
+        where: `tòa #${c.id}`,
+        href: '#judge',
+        ...timing(c.drawDeadline),
+      })
   }
 
   const held = snap.cases.find((c) => c.id === snap.me.seatedCase)
@@ -74,9 +89,21 @@ export function todosFor(snap: Snapshot): Todo[] {
     const revealOpen = held.commits === held.seats || snap.now >= held.commitDeadline
     const court = `tòa #${held.id}`
     if (!committed && snap.now < held.commitDeadline)
-      todos.push({ id: `commit-${held.id}`, text: 'Commit phiếu kèm lý do', where: court, href: '#judge' })
+      todos.push({
+        id: `commit-${held.id}`,
+        text: 'Commit phiếu kèm lý do',
+        where: court,
+        href: '#judge',
+        ...timing(held.commitDeadline),
+      })
     else if (committed && !revealed && revealOpen && snap.now < held.revealDeadline)
-      todos.push({ id: `reveal-${held.id}`, text: 'Reveal phiếu đã commit', where: court, href: '#judge' })
+      todos.push({
+        id: `reveal-${held.id}`,
+        text: 'Reveal phiếu đã commit',
+        where: court,
+        href: '#judge',
+        ...timing(held.revealDeadline),
+      })
   }
 
   if (snap.me.bondCredit > 0n) {

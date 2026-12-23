@@ -109,12 +109,7 @@ export function CreatePage({ ctx }: { ctx: Ctx }) {
     <>
       <header className="page-head">
         <div className="page-head-main">
-          <p className="eyebrow">Campaign mới</p>
           <h1 className="t-display">Tạo campaign</h1>
-          <p className="lede">
-            Mọi thứ dưới đây đóng băng ngay khi tạo: goal, milestone, ngân sách, tiêu chí. Tiền chỉ đến tay bạn theo
-            từng milestone, sau khi có đủ phiếu PASS của các Judge.
-          </p>
         </div>
       </header>
 
